@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: University of Washington <https://www.washington.edu>
 // SPDX-FileContributor: 2014-23 Bradley M. Bell
+// SPDX-FileContributor: 2026 Joseph Wagner
 // ----------------------------------------------------------------------------
 /*
 {xrst_begin prior_fixed_xam.cpp dev}
@@ -84,7 +85,7 @@ bool prior_fixed_xam(void)
     size_t prior_id_laplace = 4;
     prior_table[4].density_id = size_t( dismod_at::laplace_enum );
     prior_table[4].lower      = -1.0;
-    prior_table[4].mean       = 0.0;
+    prior_table[4].mean       = 0.1;
     prior_table[4].upper      = 1.0;
     prior_table[4].std        = 0.5;
     size_t prior_id_log_gaussian = 5;

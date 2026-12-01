@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: University of Washington <https://www.washington.edu>
 // SPDX-FileContributor: 2014-24 Bradley M. Bell
+// SPDX-FileContributor: 2026 Joseph Wagner
 // ----------------------------------------------------------------------------
 /*
 {xrst_begin prior_model_ctor dev}
@@ -104,7 +105,7 @@ density_table_(density_table)
         // dtime prior
         prior_id = var2prior_.dtime_prior_id(var_id);
         if( prior_id == DISMOD_AT_NULL_SIZE_T )
-            prior_mean_[var_id * 3 + 1] = 0.0;
+            prior_mean_[var_id * 3 + 2] = 0.0;
         else
             prior_mean_[var_id * 3 + 2] = prior_table[prior_id].mean;
     }
