@@ -17,6 +17,12 @@ Release Notes for 2026
 mm-dd
 *****
 
+12-03
+=====
+Speed of the dismod_at initialization when the :ref:`weight_table-name`
+is large; see
+`pull request 15 <https://github.com/bradbell/dismod_at/pull/15>`_ .
+
 07-02
 =====
 #.  Advance to cppad_mixed-2026.7.2. This fixes a compile error
