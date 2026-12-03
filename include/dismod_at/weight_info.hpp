@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: University of Washington <https://www.washington.edu>
-// SPDX-FileContributor: 2014-22 Bradley M. Bell
+// SPDX-FileContributor: 2014-26 Bradley M. Bell
 // ----------------------------------------------------------------------------
 # ifndef DISMOD_AT_WEIGHT_INFO_HPP
 # define DISMOD_AT_WEIGHT_INFO_HPP
@@ -10,7 +10,8 @@
 # include "get_weight_grid.hpp"
 
 namespace dismod_at { // BEGIN_DISMOD_AT_NAMESPACE
-
+//
+// weight_info
 class weight_info {
 private:
     // grid of age values for this weighting
@@ -51,7 +52,8 @@ public:
     //
     double weight(size_t i, size_t j) const;
 };
-// group the rows of the weight_grid table by weight_id
+//
+// weight_grid_group
 void weight_grid_group(
     size_t                                   n_weight          ,
     const CppAD::vector<weight_grid_struct>& weight_grid_table ,
