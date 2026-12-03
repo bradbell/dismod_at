@@ -460,10 +460,9 @@ void weight_grid_group(
     size_t n_order = 0;
     for(size_t i = 0; i < n_grid; i++)
     {   int id = weight_grid_table[i].weight_id;
-        if( 0 <= id && size_t(id) < n_weight )
-        {   grid_start[size_t(id) + 1]++;
-            n_order++;
-        }
+        assert( 0 <= id && size_t(id) < n_weight );
+        grid_start[size_t(id) + 1]++;
+        n_order++;
     }
     //
     // grid_start
@@ -484,8 +483,8 @@ void weight_grid_group(
     grid_order.resize(n_order);
     for(size_t i = 0; i < n_grid; i++)
     {   int id = weight_grid_table[i].weight_id;
-        if( 0 <= id && size_t(id) < n_weight )
-            grid_order[ next[size_t(id)]++ ] = i;
+        assert( 0 <= id && size_t(id) < n_weight );
+        grid_order[ next[size_t(id)]++ ] = i;
     }
 }
 
