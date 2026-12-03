@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: University of Washington <https://www.washington.edu>
-// SPDX-FileContributor: 2014-22 Bradley M. Bell
+// SPDX-FileContributor: 2014-26 Bradley M. Bell
 // SPDX-FileContributor: 2026 Joseph Wagner
 // ----------------------------------------------------------------------------
 /*
@@ -11,24 +11,25 @@ Extract and Organize Information for One Weighting Function
 
 Syntax
 ******
+::
 
-| ``weight_info`` *w_constant* ()
-| ``weight_grid_group`` (
-| |tab| *n_weight* , *weight_grid_table* , *grid_start* , *grid_order*
-| )
-| ``weight_info`` *w_info* (
-| |tab| *age_table* , *time_table* , *weight_id* , *weight_table* , *weight_grid_table* ,
-| |tab| *grid_start* , *grid_order*
-| )
-| ``weight_info`` *w_test* (
-| |tab| *age_table* , *time_table* , *age_id* , *time_id* , *weight*
-| )
-| *w_default* = *w_info*
-| *n_age* = *w_info* . ``age_size`` ()
-| *n_time* = *w_info* . ``time_size`` ()
-| *a_id* = *w_info* . ``age_id`` ( *i* )
-| *t_id* = *w_info* . ``time_id`` ( *j* )
-| *w* = *w_info* . ``weight`` ( *i* , *j* )
+    weight_info w_constant ()
+    weight_grid_group (
+        n_weight , weight_grid_table , grid_start , grid_order
+    )
+    weight_info w_info (
+        age_table , time_table , weight_id , weight_table , weight_grid_table ,
+        grid_start , grid_order
+    )
+    weight_info w_test (
+        age_table , time_table , age_id , time_id , weight
+    )
+    w_default = w_info
+    n_age      = w_info.age_size ()
+    n_time     = w_info.time_size ()
+    a_id       = w_info.age_id ( i )
+    t_id       = w_info.time_id ( j )
+    w          = w_info.weight ( i , j )
 
 Purpose
 *******
