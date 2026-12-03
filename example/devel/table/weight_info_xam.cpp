@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: University of Washington <https://www.washington.edu>
-// SPDX-FileContributor: 2014-22 Bradley M. Bell
+// SPDX-FileContributor: 2014-26 Bradley M. Bell
 // ----------------------------------------------------------------------------
 /*
 {xrst_begin weight_info_xam.cpp dev}
@@ -113,9 +113,15 @@ bool weight_info_xam(void)
     //
     // rows for weight_id zero are not all next to each other
     ok  &= grid_order.size() == 7;
-    ok  &= grid_order[2]     == 2;
-    ok  &= grid_order[3]     == 4;
-    ok  &= grid_order[6]     == 3;
+    for(size_t i = 0; i < 7; ++i) {
+        if( i < 3 ) {
+            ok &= grid_order[i] == i;
+        } else if( i < 6 ) {
+            ok &= grid_order[i] == i + 1;
+        } else {
+            ok &= grid_order[i] = 3;
+        }
+    }
 
     // extract the weight_grid information
     size_t weight_id = 0;
