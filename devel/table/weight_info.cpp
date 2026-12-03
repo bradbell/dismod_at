@@ -4,7 +4,7 @@
 // SPDX-FileContributor: 2026 Joseph Wagner
 // ----------------------------------------------------------------------------
 /*
-{xrst_begin weight_info dev}
+{xrst_begin_parent weight_info dev}
 
 Extract and Organize Information for One Weighting Function
 ###########################################################
@@ -87,51 +87,26 @@ weight_grid_table
 *****************
 is the :ref:`weight_grid_table-name` .
 
-weight_grid_group
-*****************
-This routine makes one pass over *weight_grid_table* and sets
-*grid_start* and *grid_order* so that a ``weight_info`` constructor
-only needs to visit the rows for its *weight_id* .
-Call it once, and then use its results to construct
-*w_info* for each *weight_id* .
-
-n_weight
-********
-This argument has prototype
-
-    ``size_t`` *n_weight*
-
-and is the number of rows in the weight table.
-
 grid_start
 **********
-This is an output of ``weight_grid_group`` and
-an input to the *w_info* constructor.
-It has prototype
-
-    ``CppAD::vector<size_t>`` *grid_start*
-
-Its size is *n_weight* + 1 and for *weight_id* less than *n_weight* ,
-
-    *grid_start* [ *weight_id* +1] ``-`` *grid_start* [ *weight_id* ]
-
+This vector has size is *n_weight* + 1 and for
+*weight_id* less than *n_weight* ,
+{xrst_code cpp}
+    grid_start[weight_id + 1 ] - grid_start[weight_id]
+{xrst_code}
 is the number of rows in *weight_grid_table* that have this *weight_id* .
+Use :ref:`weight_grid_group-name` to setup this vector.
 
 grid_order
 **********
-This is an output of ``weight_grid_group`` and
-an input to the *w_info* constructor.
-It has prototype
-
-    ``CppAD::vector<size_t>`` *grid_order*
-
 For *k* greater than or equal *grid_start* [ *weight_id* ] and
-less than *grid_start* [ *weight_id* +1] ,
+less than *grid_start* [ *weight_id* + 1] ,
 
     *grid_order* [ *k* ]
 
 is the index in *weight_grid_table* of a row that has this *weight_id* .
 For each *weight_id* , these indices are in increasing order.
+Use :ref:`weight_grid_group-name` to setup this vector.
 
 age_id
 ******
@@ -189,6 +164,11 @@ is the weighting for the corresponding age and time indices.
 {xrst_toc_hidden
     example/devel/table/weight_info_xam.cpp
 }
+
+weight_grid_group
+*****************
+:ref:`weight_grid_group-name`
+
 Example
 *******
 The file :ref:`weight_info_xam.cpp-name` contains an example that uses
@@ -410,13 +390,64 @@ weight_info::weight_info(
     }
 }
 
-// weight_grid_group
+/*
+{xrst_begin weight_grid_group dev}
+
+Group The Weight Grid Table Entries by Weight Identifier
+########################################################
+This routine makes one pass over sets
+*grid_start* and *grid_order* so that a
+:ref:`weight_info-name` constructor
+only needs to visit the rows for its *weight_id* .
+
+Syntax
+******
+::
+
+    weight_grid_group(n_weight, weight_grid_table, grid_start, grid_order)
+
+Prototype
+*********
+{xrst_literal ,
+    START_WEIGHT_GRID_GROUP, STOP_WEIGHT_GRID_GROUP
+}
+
+n_weight
+********
+is the number of rows in the weight table.
+
+grid_start
+**********
+The input value of this vector does not matter.
+Upon return it has size is *n_weight* + 1 and for
+*weight_id* less than *n_weight* ,
+{xrst_code cpp}
+    grid_start[weight_id + 1 ] - grid_start[weight_id]
+{xrst_code}
+is the number of rows in *weight_grid_table* that have this *weight_id* .
+
+grid_order
+**********
+The input value of this vector does not matter.
+Upon return,
+for *k* greater than or equal *grid_start* [ *weight_id* ] and
+less than *grid_start* [ *weight_id* + 1 ] ,
+
+    *grid_order* [ *k* ]
+
+is the index in *weight_grid_table* of a row that has this *weight_id* .
+For each *weight_id* , these indices are in increasing order.
+
+{xrst_end weight_grid_group}
+*/
+// START_WEIGHT_GRID_GROUP
 void weight_grid_group(
     size_t                                   n_weight          ,
     const CppAD::vector<weight_grid_struct>& weight_grid_table ,
     CppAD::vector<size_t>&                   grid_start        ,
     CppAD::vector<size_t>&                   grid_order        )
-{   //
+{   // STOP_WEIGHT_GRID_GROUP
+    //
     // n_grid
     size_t n_grid = weight_grid_table.size();
     //
