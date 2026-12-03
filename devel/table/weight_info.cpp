@@ -24,12 +24,24 @@ Syntax
     weight_info w_test (
         age_table , time_table , age_id , time_id , weight
     )
-    w_default = w_info
     n_age      = w_info.age_size ()
     n_time     = w_info.time_size ()
     a_id       = w_info.age_id ( i )
     t_id       = w_info.time_id ( j )
     w          = w_info.weight ( i , j )
+
+Prototype
+*********
+{xrst_literal ,
+    BEGIN_CONSTANT_CTOR, END_CONSTANT_CTOR
+    BEGIN_NORMAL_CTOR, END_NORMAL_CTOR
+    BEGIN_TEST_CTOR, END_TEST_CTOR
+    BEGIN_AGE_SIZE, END_AGE_SIZE
+    BEGIN_TIME_SIZE, END_TIME_SIZE
+    BEGIN_AGE_ID, END_AGE_ID
+    BEGIN_TIME_ID, END_TIME_ID
+    BEGIN_WEIGHT, END_WEIGHT
+}
 
 Purpose
 *******
@@ -61,35 +73,19 @@ the same as *w_info* .
 
 age_table
 *********
-This argument has prototype
-
-    ``const CppAD::vector<double>&`` *age_table*
-
-and is the :ref:`age_table<get_age_table-name>` .
+is the :ref:`age_table<get_age_table-name>` .
 
 time_table
 **********
-This argument has prototype
-
-    ``const CppAD::vector<double>&`` *time_table*
-
-and is the :ref:`time_table<get_time_table-name>` .
+is the :ref:`time_table<get_time_table-name>` .
 
 weight_table
 ************
-This argument has prototype
-
-    ``const CppAD::vector<double>&`` *weight_table*
-
-and is the :ref:`weight_table<get_weight_table-name>` .
+is the :ref:`weight_table<get_weight_table-name>` .
 
 weight_grid_table
 *****************
-This argument has prototype
-
-    ``const CppAD::vector<weight_grid_struct>&`` *weight_grid_table*
-
-an is the :ref:`weight_grid_table-name` .
+is the :ref:`weight_grid_table-name` .
 
 weight_grid_group
 *****************
@@ -139,73 +135,41 @@ For each *weight_id* , these indices are in increasing order.
 
 age_id
 ******
-This argument has prototype
-
-    ``const CppAD::vector<size_t>&`` *age_id*
-
-It specifies the age grid indices; i.e.
+This specifies the age grid indices; i.e.
 
     *w_info* . ``age_id`` ( *i* ) = *age_id* [ *i* ]
 
 time_id
 *******
-This argument has prototype
-
-    ``const CppAD::vector<size_t>&`` *time_id*
-
-It specifies the time grid indices; i.e.
+This specifies the time grid indices; i.e.
 
     *w_info* . ``time_id`` ( *i* ) = *time_id* [ *i* ]
 
 weight
 ******
-This argument has prototype
-
-    ``const CppAD::vector<double>&`` *weight*
-
-It specifies the weight grid values in row major order; i.e.
+This specifies the weight grid values in row major order; i.e.
 
     *w_info* . ``weight`` ( *i* , *j* ) = *time_id* [ *i* * *n_time* + *j* ]
 
 n_age
 *****
-This result has prototype
-
-    ``size_t`` *n_age*
-
-and is the number of age values for this weighting.
+is the number of age values for this weighting.
 
 n_time
 ******
-This result has prototype
-
-    ``size_t`` *n_time*
-
-and is the number of time values for this weighting.
+is the number of time values for this weighting.
 
 i
 *
-The argument *i* has prototype
-
-    ``size_t`` *i*
-
-and is the age index; *i* < *n_age* .
+is the age index; *i* < *n_age* .
 
 j
 *
-The argument *j* has prototype
-
-    ``size_t`` *j*
-
-and is the time index; *j* < *n_time* .
+is the time index; *j* < *n_time* .
 
 a_id
 ****
-This return value has prototype
-
-    ``size_t`` *a_id*
-
-and is the *i*-th :ref:`weight_grid_table@age_id`
+is the *i*-th :ref:`weight_grid_table@age_id`
 for this weighting and increases with *i* ; i.e.,
 for *i* < *n_age* ``-2``
 
@@ -213,11 +177,7 @@ for *i* < *n_age* ``-2``
 
 t_id
 ****
-This return value has prototype
-
-    ``size_t`` *t_id*
-
-and is the *j*-th :ref:`weight_grid_table@time_id`
+is the *j*-th :ref:`weight_grid_table@time_id`
 for this weighting and increases with *j* ; i.e.,
 for *j* < *n_time* ``-2``
 
@@ -225,11 +185,7 @@ for *j* < *n_time* ``-2``
 
 w
 *
-This return value has prototype
-
-    ``double`` *w*
-
-and is the weighting for the corresponding age and time indices.
+is the weighting for the corresponding age and time indices.
 {xrst_toc_hidden
     example/devel/table/weight_info_xam.cpp
 }
@@ -276,19 +232,29 @@ namespace {
 
 namespace dismod_at { // BEGIN_DISMOD_AT_NAMESPACE
 
+// BEGIN_AGE_SIZE
 size_t weight_info::age_size(void) const
-{   return age_id_.size(); }
+{   // END_AGE_SIZE
+    return age_id_.size(); }
+// BEGIN_TIME_SIZE
 size_t weight_info::time_size(void) const
-{   return time_id_.size(); }
+{   // END_TIME_SIZE
+    return time_id_.size(); }
 //
+// BEGIN_AGE_ID
 size_t weight_info::age_id(size_t i) const
-{   return age_id_[i]; }
+{   // END_AGE_ID
+    return age_id_[i]; }
 
+// BEGIN_TIME_ID
 size_t weight_info::time_id(size_t j) const
-{   return time_id_[j]; }
+{   // END_TIME_ID
+    return time_id_[j]; }
 //
+// BEGIN_WEIGHT
 double weight_info::weight(size_t i, size_t j) const
-{   assert( i < age_id_.size() );
+{   // END_WEIGHT
+    assert( i < age_id_.size() );
     assert( j < time_id_.size() );
     return weight_[ i * time_id_.size() + j];
 }
@@ -305,8 +271,9 @@ void weight_info::operator=(const weight_info& w_info)
     weight_  = w_info.weight_;
 }
 
-// Default constructor (constant weighting)
+// BEGIN_CONSTANT_CTOR
 weight_info::weight_info(void)
+// END_CONSTANT_CTOR
 :
 age_id_(1)  ,
 time_id_(1) ,
@@ -316,14 +283,15 @@ weight_(1)
     weight_[0]  = 1.0;
 }
 
-// Testing Constructor
+// BEGIN_TEST_CTOR
 weight_info::weight_info(
     const CppAD::vector<double>& age_table  ,
     const CppAD::vector<double>& time_table ,
     const CppAD::vector<size_t>& age_id     ,
     const CppAD::vector<size_t>& time_id    ,
     const CppAD::vector<double>& weight     )
-{   age_id_  = age_id;
+{   // END_TEST_CTOR
+    age_id_  = age_id;
     time_id_ = time_id;
     weight_  = weight;
 # ifndef NDEBUG
@@ -333,7 +301,7 @@ weight_info::weight_info(
         assert( time_table[time_id[j-1]] < time_table[time_id[j]] );
 # endif
 }
-// Normal Constructor
+// BEGIN_NORMAL_CTOR
 weight_info::weight_info(
     const CppAD::vector<double>&             age_table         ,
     const CppAD::vector<double>&             time_table        ,
@@ -342,7 +310,8 @@ weight_info::weight_info(
     const CppAD::vector<weight_grid_struct>& weight_grid_table ,
     const CppAD::vector<size_t>&             grid_start        ,
     const CppAD::vector<size_t>&             grid_order        )
-{   size_t i, j, k, id;
+{   // END_NORMAL_CTOR
+    size_t i, j, k, id;
 
     using std::cerr;
     using std::endl;
