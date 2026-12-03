@@ -65,7 +65,7 @@ Speed
 The CppADCodeGen package (and CppAD JIT) compiles CppAD code.
 While the compilation takes time, the resulting derivative evaluations
 are much faster; see
-`speed-cppadcg <https://coin-or.github.io/CppAD/doc/speed_cppadcg.htm>`_.
+`speed-cppadcg <https://www.coin-or.org/CppAD/doc/speed_cppadcg.htm>`_.
 Perhaps it is possible to make certain calculations; e.g.,
 the ODE solution an CppAD atomic function that is evaluated using
 CppADCodeGen or CppAD JIT.

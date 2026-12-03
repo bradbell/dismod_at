@@ -19,9 +19,10 @@ mm-dd
 
 12-03
 =====
-Speed of the dismod_at initialization when the :ref:`weight_table-name`
-is large; see
-`pull request 15 <https://github.com/bradbell/dismod_at/pull/15>`_ .
+#.  Speed up the dismod_at initialization when the :ref:`weight_table-name`
+    is large; see
+    `pull request 15 <https://github.com/bradbell/dismod_at/pull/15>`_ .
+#.  Fix some broken and redirected documentation links to external web pages.
 
 07-02
 =====
