@@ -66,7 +66,7 @@ The ones that can be created directly by the user have yes under By User.
       - no
     * - :ref:`data_subset<data_subset_table-name>`
       - :ref:`init<init_command-name>` ,
-         :ref:`hold_out<hold_out_command-name>`
+        :ref:`hold_out<hold_out_command-name>`
       - no
     * - :ref:`depend_var<depend_var_table-name>`
       - :ref:`depend<depend_command-name>`
@@ -82,7 +82,7 @@ The ones that can be created directly by the user have yes under By User.
       - no
     * - :ref:`hes_random<hes_random_table-name>`
       - :ref:`fit<fit_command-name>` ,
-         :ref:`sample<sample_command-name>`
+        :ref:`sample<sample_command-name>`
       - no
     * - :ref:`ipopt_info<fit_command@Output Tables@ipopt_info_table>`
       - :ref:`fit<fit_command-name>`
@@ -104,11 +104,11 @@ The ones that can be created directly by the user have yes under By User.
       - yes
     * - :ref:`scale_var<scale_var_table-name>`
       - :ref:`init<init_command-name>` ,
-         :ref:`set<set_command@table_out@scale_var>`
+        :ref:`set<set_command@table_out@scale_var>`
       - yes
     * - :ref:`start_var<start_var_table-name>`
       - :ref:`init<init_command-name>` ,
-         :ref:`set<set_command@table_out@start_var>`
+        :ref:`set<set_command@table_out@start_var>`
       - yes
     * - :ref:`trace_fixed<trace_fixed_table-name>`
       - :ref:`fit<fit_command-name>`
@@ -131,42 +131,42 @@ Below is a list commands and their corresponding output tables:
       - Output Tables
     * - :ref:`depend<depend_command-name>`
       - :ref:`depend_var<depend_var_table-name>` ,
-         :ref:`age_avg<age_avg_table-name>`
+        :ref:`age_avg<age_avg_table-name>`
     * - :ref:`bnd_mulcov<bnd_mulcov_command-name>`
       - :ref:`bnd_mulcov<bnd_mulcov_table-name>` ,
-         :ref:`age_avg<age_avg_table-name>`
+        :ref:`age_avg<age_avg_table-name>`
     * - :ref:`fit<fit_command-name>`
       - :ref:`fit_var<fit_var_table-name>` ,
-         :ref:`fit_data_subset<fit_data_subset_table-name>` ,
-         :ref:`age_avg<age_avg_table-name>` ,
-         :ref:`trace_fixed<trace_fixed_table-name>` ,
-         :ref:`hes_random<hes_random_table-name>` ,
-         :ref:`mixed_info<mixed_info_table-name>` ,
-         :ref:`ipopt_info<fit_command@Output Tables@ipopt_info_table>`
+        :ref:`fit_data_subset<fit_data_subset_table-name>` ,
+        :ref:`age_avg<age_avg_table-name>` ,
+        :ref:`trace_fixed<trace_fixed_table-name>` ,
+        :ref:`hes_random<hes_random_table-name>` ,
+        :ref:`mixed_info<mixed_info_table-name>` ,
+        :ref:`ipopt_info<fit_command@Output Tables@ipopt_info_table>`
     * - :ref:`hold_out<hold_out_command-name>`
       - :ref:`data_subset<data_subset_table-name>`
     * - :ref:`init<init_command-name>`
       - :ref:`age_avg<init_command@age_avg_table>` ,
-         :ref:`var<init_command@var_table>` ,
-         :ref:`data_subset<init_command@data_subset_table>` ,
-         :ref:`start_var<init_command@start_var_table>` ,
-         :ref:`scale_var<init_command@scale_var_table>` ,
-         :ref:`bnd_mulcov<init_command@bnd_mulcov_table>`
+        :ref:`var<init_command@var_table>` ,
+        :ref:`data_subset<init_command@data_subset_table>` ,
+        :ref:`start_var<init_command@start_var_table>` ,
+        :ref:`scale_var<init_command@scale_var_table>` ,
+        :ref:`bnd_mulcov<init_command@bnd_mulcov_table>`
     * - :ref:`predict<predict_command-name>`
       - :ref:`predict<predict_table-name>` ,
-         :ref:`age_avg<age_avg_table-name>`
+        :ref:`age_avg<age_avg_table-name>`
     * - :ref:`sample<sample_command-name>`
       - :ref:`sample<sample_table-name>` ,
-         :ref:`hes_fixed<hes_fixed_table-name>` ,
-         :ref:`hes_random<hes_random_table-name>` ,
-         :ref:`age_avg<age_avg_table-name>`
+        :ref:`hes_fixed<hes_fixed_table-name>` ,
+        :ref:`hes_random<hes_random_table-name>` ,
+        :ref:`age_avg<age_avg_table-name>`
     * - :ref:`set<set_command-name>`
       - :ref:`start_var<start_var_table-name>` ,
-         :ref:`scale_var<scale_var_table-name>` ,
-         :ref:`truth_var<truth_var_table-name>`
+        :ref:`scale_var<scale_var_table-name>` ,
+        :ref:`truth_var<truth_var_table-name>`
     * - :ref:`simulate<simulate_command-name>`
       - :ref:`data_sim<data_sim_table-name>` ,
-         :ref:`age_avg<age_avg_table-name>`
+        :ref:`age_avg<age_avg_table-name>`
 
 Command Extra Input Tables
 **************************
@@ -185,16 +185,16 @@ Below is a list commands
       - :ref:`data_sim<data_sim_table-name>`
     * - :ref:`predict<predict_command-name>`
       - :ref:`sample<sample_table-name>`
-         :ref:`fit_var<fit_var_table-name>`
-         :ref:`truth_var<truth_var_table-name>`
+        :ref:`fit_var<fit_var_table-name>`
+        :ref:`truth_var<truth_var_table-name>`
     * - :ref:`simulate<simulate_command-name>`
       - :ref:`truth_var<truth_var_table-name>`
     * - :ref:`sample<sample_command-name>`
       - :ref:`fit_var<fit_var_table-name>`
-         :ref:`data_sim<data_sim_table-name>`
-         :ref:`prior_sim<prior_sim_table-name>`
+        :ref:`data_sim<data_sim_table-name>`
+        :ref:`prior_sim<prior_sim_table-name>`
     * - :ref:`set<set_command-name>`
       - :ref:`fit_var<fit_var_table-name>`
-         :ref:`sample<sample_table-name>`
+        :ref:`sample<sample_table-name>`
 
 {xrst_end data_flow}
