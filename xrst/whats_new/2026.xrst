@@ -17,6 +17,15 @@ Release Notes for 2026
 mm-dd
 *****
 
+12-10
+=====
+Advance to cppad_mixed-2026.12.10. This fixes a bug in the calculation
+of derivatives during the
+:ref:`fit both command <fit_command@variables@both>` .
+See the following
+`cppad_mixed pull request <https://github.com/bradbell/cppad_mixed/pull/3>`_ .
+
+
 12-03
 =====
 #.  Speed up the dismod_at initialization when the :ref:`weight_table-name`

@@ -39,8 +39,8 @@
 # ---------------------------------------------------------------------------
 # CppAD mixed version information
 web_page='https://github.com/bradbell/cppad_mixed.git'
-hash_key='b0c86bbb2b1a04346e9950cd68e744935164d627'
-version='2026.7.2'
+hash_key='565a2d7f9caf7e9834ad8dcf6f06887d90685c04'
+version='2026.12.10'
 # --------------------------------------------------------------------------
 name='tools/get_cppad_mixed.sh'
 if [ $0 != $name ]
