@@ -10,6 +10,7 @@ echo_eval() {
     eval $*
 }
 # ---------------------------------------------------------------------------
+#
 if [ ! -e "tools/check_all.sh" ]
 then
     echo 'tools/check_all.sh build_type'
@@ -156,9 +157,16 @@ do
     fi
 done
 # ----------------------------------------------------------------------------
+if [ $(uname) != Darwin ]
+then
+   n_proc=$(nproc)
+else
+   n_proc=$(sysctl -n hw.ncpu)
+fi
 #
 echo_eval cd build
 echo_eval make clean
+echo_eval make -j $n_proc dismod_at example_devel test_devel
 #
 echo 'make check >& check.log'
 make check >& ../check.log
