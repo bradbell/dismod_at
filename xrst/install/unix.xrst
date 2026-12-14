@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # SPDX-FileCopyrightText: University of Washington <https://www.washington.edu>
-# SPDX-FileContributor: 2014-25 Bradley M. Bell
+# SPDX-FileContributor: 2014-26 Bradley M. Bell
 # ----------------------------------------------------------------------------
 {xrst_begin install_unix}
 {xrst_spell
@@ -182,8 +182,7 @@ see :ref:`install_settings.py@dismod_at_prefix` .
 
 LD_LIBRARY_PATH
 ===============
-The library locations are set at link time using cmake's
-`INSTALL_RPATH <https://cmake.org/cmake/help/latest/prop_tgt/INSTALL_RPATH.html>`_ .
+The library locations are set at link time using CMAKE_INSTALL_RPATH .
 Hence, it should not be necessary to set ``LD_LIBRARY_PATH`` in order for
 ``dismod_at`` to work.
 

@@ -1,12 +1,16 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # SPDX-FileCopyrightText: University of Washington <https://www.washington.edu>
-# SPDX-FileContributor: 2014-25 Bradley M. Bell
+# SPDX-FileContributor: 2014-26 Bradley M. Bell
 # ----------------------------------------------------------------------------
 # {xrst_begin user_const_random.py}
 # {xrst_comment_ch #}
 #
 # Fitting With Non-Zero Constant Random Effects in Smoothing Grid
 # ###############################################################
+#
+# TODO
+# ****
+# Add explanation for this example.
 #
 # Source Code
 # ***********

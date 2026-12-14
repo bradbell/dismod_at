@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: University of Washington <https://www.washington.edu>
-// SPDX-FileContributor: 2014-24 Bradley M. Bell
+// SPDX-FileContributor: 2014-26 Bradley M. Bell
+// SPDX-FileContributor: 2026 Joseph Wagner
 // ----------------------------------------------------------------------------
 /*
 {xrst_begin prior_model_ctor dev}
@@ -10,42 +11,34 @@ Construct Fixed Negative Log-Likelihood Object
 
 Syntax
 ******
+::
 
-| ``prior_model`` *prior_object* (
-| |tab| *pack_object* , *var2prior* , *prior_table*
-| )
+    prior_model prior_object(pack_object, var2prior, prior_table)
+
+Prototype
+*********
+{xrst_literal ,
+    BEGIN_PRIOR_MODEL_CTOR, END_PRIOR_MODEL_CTOR
+}
+
 
 prior_object
 ************
-This object has prototype
-
-    ``prior_model`` *prior_object*
+is the object being created by this constructor.
 
 pack_object
 ***********
-This argument has prototype
-
-    ``const pack_info&`` *pack_object*
-
-and is the :ref:`pack_info-name` information corresponding to the
+is the :ref:`pack_info-name` information corresponding to the
 :ref:`model_variables-name` .
 
 var2prior
 *********
-This argument has prototype
-
-    ``const pack_prior&`` *var2prior*
-
-and is the :ref:`pack_prior-name` information corresponding to the
+is the :ref:`pack_prior-name` information corresponding to the
 :ref:`model_variables-name` .
 
 prior_table
 ***********
-This argument has prototype
-
-    ``const CppAD::vector<prior_struct>&`` *prior_table*
-
-and is the :ref:`get_prior_table@prior_table` .
+is the :ref:`get_prior_table@prior_table` .
 Only to following fields are used
 :ref:`prior_table@density_id` ,
 :ref:`prior_table@mean` ,
@@ -66,11 +59,13 @@ Only to following fields are used
 
 namespace dismod_at { // BEGIN_DISMOD_AT_NAMESPACE
 
+// BEGIN_PRIOR_MODEL_CTOR
 prior_model::prior_model(
     const pack_info&                       pack_object     ,
     const pack_prior&                      var2prior       ,
     const CppAD::vector<prior_struct>&     prior_table     ,
     const CppAD::vector<density_enum>&     density_table   )
+// END_PRIOR_MODEL_CTOR
 :
 pack_object_(pack_object)     ,
 var2prior_(var2prior)         ,
@@ -90,7 +85,7 @@ density_table_(density_table)
             prior_mean_[var_id * 3 + 0] = const_value;
         }
         else
-        {  assert( prior_id != DISMOD_AT_NULL_SIZE_T );
+        {   assert( prior_id != DISMOD_AT_NULL_SIZE_T );
             prior_mean_[var_id * 3 + 0] = prior_table[prior_id].mean;
         }
         //
@@ -104,7 +99,7 @@ density_table_(density_table)
         // dtime prior
         prior_id = var2prior_.dtime_prior_id(var_id);
         if( prior_id == DISMOD_AT_NULL_SIZE_T )
-            prior_mean_[var_id * 3 + 1] = 0.0;
+            prior_mean_[var_id * 3 + 2] = 0.0;
         else
             prior_mean_[var_id * 3 + 2] = prior_table[prior_id].mean;
     }
