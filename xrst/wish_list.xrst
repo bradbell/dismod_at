@@ -138,13 +138,6 @@ The execution time for problems with large amounts of data
 should be divided by a number close to the number of cores
 available on the system.
 
-User Examples
-*************
-The :ref:`user_example-name` examples below
-:ref:`user_example@Examples With Explanation`
-have a discussion at the top of each example.
-Add a discussion for the other the user examples.
-
 meas_std
 ********
 Currently the data table
