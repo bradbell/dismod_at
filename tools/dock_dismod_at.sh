@@ -55,7 +55,7 @@ set -e -u
 #      You must remove containers that use an image and then remove the image,
 #      before you can create a new version of the image.
 # #.  The commands above will create a
-#      `Dockerfile <https://docs.docker.com/reference/glossary/>`_
+#      `Dockerfile <https://docs.docker.com/build/concepts/dockerfile/>`_
 #      in the current working directory.
 #      If such a file already exists, it will need to be moved or deleted
 #      before the command can be executed.

@@ -1,21 +1,117 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # SPDX-FileCopyrightText: University of Washington <https://www.washington.edu>
-# SPDX-FileContributor: 2014-25 Bradley M. Bell
+# SPDX-FileContributor: 2014-26 Bradley M. Bell
 # ----------------------------------------------------------------------------
-# {xrst_begin user_diff_constraint.py}
-# {xrst_comment_ch #}
-#
-# Fitting with Constraints on Differences in Age and Time
-# #######################################################
-#
-# Source Code
-# ***********
-# {xrst_literal
-#     BEGIN PYTHON
-#     END PYTHON
-# }
-#
-# {xrst_end user_diff_constraint.py}
+r'''
+{xrst_begin user_diff_constraint.py}
+
+Fitting with Constraints on Differences in Age and Time
+#######################################################
+
+Purpose
+*******
+This example sets a lower bound on the rate difference prior that
+forces the rates to increase with age and time.
+
+Rates
+*****
+The rates in this example are iota, rho, chi, and omega
+(pini is zero for this example).
+
+Integrand Table
+***************
+The integrands for this example are:
+{xrst_literal ,
+    BEGIN_INTEGRAND_TABLE, END_INTEGRAND_TABLE
+}
+
+Node Table
+**********
+::
+
+               world
+                 |
+            north_america
+             /           \
+    united_states       canada
+
+Age and Time Tables
+*******************
+{xrst_literal ,
+    BEGIN_AGE_TIME_TABLES, END_AGE_TIME_TABLES
+}
+
+
+Data Table
+**********
+Each of the integrands is measured once at each of the
+(age, time) pairs in the age-time grid.
+The measured value is 0.05.
+It is modeled as having Gaussian noise with standard deviation 0.01.
+If it were not for the priors,
+the rates estimated by the fit would be constant and equal to 0.05.
+
+Priors
+******
+
+Grid
+====
+The age grid for both the parent rates and
+:ref:`model_variables@Random Effects, u@Child Rate Effects` has two points
+(the first and last age point in the age table).
+The time grid for the rates is similar.
+
+Parent Value
+============
+The parent value prior is uniform with
+lower limit 0.01, upper limit 1.0, and mean 0.1
+(the :ref:`prior_table@mean@uniform` only affects the starting point
+for the optimization).
+
+Parent Difference
+=================
+The parent difference prior is gaussian with
+lower limit 0.01, upper limit 1.0, mean 0.01, and standard deviation 0.01.
+If it were not for the lower limit and mean of the difference priors,
+the rates estimated by the fit would be constant and equal to 0.05.
+
+
+Child
+=====
+The child rate effect value and difference priors age Gaussian
+with mean 0.0 with standard 0.01.
+
+Lagrange Multipliers
+********************
+The upper and lower limits in the parent rate value priors are
+not active constants. Hence their Lagrange multipliers are zero.
+There is not forward difference for last age and time grid points.
+Hence the corresponding Lagrange multipliers are zero.
+The lower limit for the other parent rate difference priors
+are active constants.  Hence their Lagrange multipliers are less then zero
+(the objective would decrease if the lower limit decreased).
+{xrst_literal ,
+    BEGIN_LAGRANGE, END_LAGRANGE
+}
+
+
+Optimal Difference
+******************
+This differences in the optimal solution are equal to the lower limit 0.01
+{xrst_literal ,
+    BEGIN_CHECK_DIFFERENCE, END_CHECK_DIFFERENCE
+}
+
+
+Source Code
+***********
+{xrst_literal
+    BEGIN PYTHON
+    END PYTHON
+}
+
+{xrst_end user_diff_constraint.py}
+'''
 # ---------------------------------------------------------------------------
 # BEGIN PYTHON
 import sys
@@ -49,22 +145,21 @@ def example_db (file_name) :
     def fun_rate_parent(a, t) :
         return ('prior_value_parent', 'prior_diff_parent', 'prior_diff_parent')
     # ----------------------------------------------------------------------
-    # age table
+    #
+    # BEGIN_AGE_TIME_TABLES
     age_list    = [    0.0,   50.0,   100.0 ]
-    #
-    # time table
     time_list   = [ 1995.0, 2005.0,  2015.0 ]
+    # END_AGE_TIME_TABLES
     #
-    # integrand table
+    # BEGIN_INTEGRAND_TABLE
     integrand_table = [
-        { 'name':'Sincidence' },
-        { 'name':'remission' },
-        { 'name':'mtexcess' },
-        { 'name':'mtother' }
+        { 'name':'Sincidence' },  # measures iota
+        { 'name':'remission' },   # measures rho
+        { 'name':'mtexcess' },    # measures chi
+        { 'name':'mtother' }      # measures omega
     ]
+    # END_INTEGRAND_TABLE
     #
-    # node table: world         -> north_america
-    #             north_america -> (united_states, canada)
     node_table = [
         { 'name':'world',         'parent':'' },
         { 'name':'north_america', 'parent':'world' },
@@ -94,24 +189,23 @@ def example_db (file_name) :
         'node':        'world',
         'subgroup':    'world',
         'density':     'gaussian',
+        'meas_value':  0.05,
+        'meas_std':    0.01,
         'weight':      '',
         'hold_out':     False,
-        'time_lower':   1995.0,
-        'time_upper':   1995.0,
-        'age_lower':    0.0,
-        'age_upper':    0.0
     }
     # values that change between rows: (one data point for each integrand)
     for integrand_id in range( len(integrand_table) ) :
         rate_id           = integrand_id
-        meas_value        = 0.05
-        meas_std          = 0.2 * meas_value
         integrand         = integrand_table[integrand_id]['name']
-        row['meas_value'] = meas_value
-        row['meas_std']   = meas_std
         row['integrand']  = integrand
-        # data_id = rate_id = integand_id
-        data_table.append( copy.copy(row) )
+        for age in age_list :
+            for time in time_list :
+                row['age_lower']  = age
+                row['age_upper']  = age
+                row['time_lower'] = time
+                row['time_upper'] = time
+                data_table.append( copy.copy(row) )
     #
     # ----------------------------------------------------------------------
     # prior_table
@@ -260,17 +354,17 @@ for rate_id in range(n_rate) :
             rate_value[age_id][time_id] = \
                 fit_var_table[var_id]['fit_var_value']
             #
+            # BEGIN_LAGRANGE
             assert fit_var_table[var_id]['lagrange_value'] == 0.0
             if age_id == last_age_id :
                 assert fit_var_table[var_id]['lagrange_dage'] == 0.0
             else :
-                # lower limit is active, so multiplier is less than zero
                 assert fit_var_table[var_id]['lagrange_dage'] < 0.0
             if time_id == last_time_id :
                 assert fit_var_table[var_id]['lagrange_dtime'] == 0.0
             else :
-                # lower limit is active, so multiplier is less than zero
                 assert fit_var_table[var_id]['lagrange_dtime'] < 0.0
+            # END_LAGRANGE
 
             count += 1
     if rate_id == 0 :
@@ -279,24 +373,21 @@ for rate_id in range(n_rate) :
     else :
         # other rates
         assert count == 4
-        assert ( rate_value[0][0] / 0.05 - 1.0 ) < tol
         #
+        # BEGIN_CHECK_DIFFERENCE
         diff  = rate_value[last_age_id][0] - rate_value[0][0]
-        assert diff - 0.01 > - tol             # due to constraint
-        assert abs(diff / 0.01 - 1.0) < 1e-3   # due to smoothing objective
+        assert abs(diff / 0.01 - 1.0) < 1e-7
         #
         diff  = rate_value[0][last_time_id] - rate_value[0][0]
-        assert diff - 0.01 > - tol
-        assert abs(diff / 0.01 - 1.0) < 1e-3
+        assert abs(diff / 0.01 - 1.0) < 1e-7
         #
         diff  = rate_value[last_age_id][0] - rate_value[0][0]
-        assert diff - 0.01 > - tol
-        assert abs(diff / 0.01 - 1.0) < 1e-3
+        assert abs(diff / 0.01 - 1.0) < 1e-7
         #
         diff  = rate_value[last_age_id][last_time_id] \
-            - rate_value[last_age_id][0]
-        assert diff - 0.01 > - tol
-        assert abs(diff / 0.01 - 1.0) < 1e-3
+              - rate_value[last_age_id][0]
+        assert abs(diff / 0.01 - 1.0) < 1e-7
+        # END_CHECK_DIFFERENCE
 # -----------------------------------------------------------------------------
 print('diff_constraint.py: OK')
 # -----------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 // $Id:$
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // SPDX-FileCopyrightText: University of Washington <https://www.washington.edu>
-// SPDX-FileContributor: 2014-25 Bradley M. Bell
+// SPDX-FileContributor: 2014-26 Bradley M. Bell
 // ----------------------------------------------------------------------------
 
 # include <dismod_at/fit_command.hpp>
@@ -225,7 +225,7 @@ and you may have to constrain it to have the value you want.
 Ipopt Options
 *************
 Some of the options in the :ref:`option_table-name` are for controlling
-`Ipopt <https://coin-or.github.io/Ipopt/OPTIONS.html>`_.
+`Ipopt <https://www.coin-or.org/Ipopt/OPTIONS.html>`_.
 You can override these options, or set other options, using a file called
 ``ipopt.opt`` in the directory where a fit command is run.
 Doing so not supported because ``dismod_at``

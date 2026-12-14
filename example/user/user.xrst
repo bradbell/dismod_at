@@ -154,6 +154,8 @@ Examples With Explanation
       - :ref:`user_data_sim.py-title`
     * - user_diabetes.py
       - :ref:`user_diabetes.py-title`
+    * - user_diff_constraint.py
+      - :ref:`user_diff_constraint.py-title`
     * - user_fit_fixed_both.py
       - :ref:`user_fit_fixed_both.py-title`
     * - user_fit_meas_noise.py
@@ -243,7 +245,6 @@ More Examples
 
     user_metropolis.py,:ref:`user_metropolis.py-title`
     user_const_random.py,:ref:`user_const_random.py-title`
-    user_diff_constraint.py,:ref:`user_diff_constraint.py-title`
     user_re_scale.py,:ref:`user_re_scale.py-title`
 
 {xrst_end user_example}
