@@ -17,6 +17,17 @@ Release Notes for 2026
 mm-dd
 *****
 
+12-14
+=====
+#.  There was a bug in the setting of the age and time difference priors.
+    To be more specific, when there was no time difference prior,
+    the age difference prior was set to zero; see
+    `pull request 16 <https://github.com/bradbell/dismod_at/pull/16>`_ .
+    This has been fixed.
+
+#.  Detailed explanation was added to the
+    :ref:`user_diff_constraint.py-name` example.
+
 12-10
 =====
 Advance to cppad_mixed-2026.12.10. This fixes a bug in the calculation
